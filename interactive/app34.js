@@ -22,6 +22,8 @@ const SPOTS = [
   { id: 'one', xy: [898, 452], models: ['1a', '1b', '1c'], films: [[['cups', 0.28, 0.76], ['living', 0.78, 0.24], ['bed', 0.24, 0.78], ['bath', 0.80, 0.32]]] },
   { id: 'two', xy: [1198, 469], models: ['2a', '2b', '2c'], films: [] },
   { id: 'pool', xy: [833, 713], models: ['pool-3d'], films: [[['pool', 0.24, 0.78]]] },
+  { id: 'poolLobby', xy: [1095, 652], models: [], films: [[['poollobby', 0.36, 0.70], ['poolmeet', 0.30, 0.62]]] },
+  { id: 'play', xy: [1180, 692], models: [], films: [[['play', 0.30, 0.66]]] },
   { id: 'lounge', xy: [1234, 760], models: ['lounge-3d'], films: [[['lounge', 0.24, 0.78]]] },
   { id: 'large', xy: [1299, 333], models: ['la', 'lb'], films: [[['dining', 0.22, 0.76], ['birthday', 0.20, 0.74], ['dusk', 0.22, 0.78]]] },
   { id: 'shopsWest', xy: [1346, 951], models: [], films: [[['shopswest', .28, .70]]] },
@@ -150,7 +152,7 @@ async function packed() {                // the geometry travels as text, so eve
   return zip ? new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : u.buffer;
 }
 async function loadTower() {
-  const [j, b] = await Promise.all([fetch('m/tower-15.json').then(r => r.json()), packed()]);
+  const [j, b] = await Promise.all([fetch('m/tower-16.json').then(r => r.json()), packed()]);
   tower = { ...j, bin: b };
 }
 const files = {};
@@ -400,8 +402,8 @@ for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) pan.addEve
    day or evening with the switch, fainter on the drawing; and each space has its own small sounds. Closed rooms carry no street. */
 const LOOPS = /*loops*/{"city": 40.8, "music": 86.0, "calm-street": 14.5, "calm-pool": 9.1, "calm-gym": 12.5, "calm-lobby": 12.5, "calm-air": 12.5}/*end*/;
 let air = null, master, tune, street, wall, sides = {}, on = false, level = .7, here = null, nextTrain = 0;
-const SOUND = { lobby: ['calm-lobby', 0], gym: ['calm-gym', 0], studio2: ['calm-air', 0], cups: ['calm-air', 0], living: ['calm-air', 0], bed: ['calm-air', 0], bath: ['r-bath', 0], pool: ['calm-pool', 0], lounge: ['calm-lobby', 0], dining: ['calm-air', 0], birthday: ['calm-air', 0], dusk: ['calm-air', 0], shopswest: ['calm-street', 0], shopssouth: ['calm-street', 0], shopseast4: ['calm-street', 0] };
-const OUTSIDE = ['pool', 'shopsWest', 'shopsSouth', 'shopsEast'];       // everywhere else the glazing keeps the road and the Metro out: no street at all
+const SOUND = { lobby: ['calm-lobby', 0], gym: ['calm-gym', 0], studio2: ['calm-air', 0], cups: ['calm-air', 0], living: ['calm-air', 0], bed: ['calm-air', 0], bath: ['r-bath', 0], pool: ['calm-pool', 0], poollobby: ['calm-lobby', 0], poolmeet: ['calm-lobby', 0], play: ['calm-street', 0], lounge: ['calm-lobby', 0], dining: ['calm-air', 0], birthday: ['calm-air', 0], dusk: ['calm-air', 0], shopswest: ['calm-street', 0], shopssouth: ['calm-street', 0], shopseast4: ['calm-street', 0] };
+const OUTSIDE = ['pool', 'play', 'shopsWest', 'shopsSouth', 'shopsEast'];       // everywhere else the glazing keeps the road and the Metro out: no street at all
 const heard = {}, load = k => heard[k] || (heard[k] = fetch(`m/a-${k}.mp3`).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => air.decodeAudioData(b, ok, no))));
 const glide = (p, v, t = .5) => { const n = air.currentTime; p.cancelScheduledValues(n); p.setTargetAtTime(v, n, t / 3); };
 async function play(k, to, loop = true, from = 0) {
