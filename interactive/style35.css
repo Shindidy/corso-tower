@@ -53,10 +53,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke
 #room{position:fixed;inset:0;background:#000;opacity:0;transition:opacity .45s;z-index:4}#room.show{opacity:1}
 #pan{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
 #vid{position:absolute;top:0;left:0;height:100%;max-width:none;will-change:transform;object-fit:cover;transition:opacity .55s}
-.turn #vid,.turn .foot p{opacity:0}.foot p{transition:opacity .55s}
-.foot{position:absolute;inset-inline:0;bottom:0;padding:90px 26px calc(34px + var(--b));text-align:center;pointer-events:none;background:linear-gradient(#0000,#000b)}
-#say{font:400 27px/1.180 var(--serif);text-wrap:balance;max-width:620px;margin-inline:auto}#say.long{font-size:22px;max-width:440px}
-#where{font-size:14px;opacity:.8;margin-top:10px}
+.turn #vid{opacity:0}
 #voice{position:fixed;z-index:5;inset-inline-start:14px;top:calc(78px + var(--t));height:48px;display:flex;align-items:center;border-radius:99px;background:#0a0b1066;transition:background .3s;direction:ltr}
 #mute{width:48px;height:48px;display:grid;place-items:center;flex:none}#mute svg{width:22px;height:22px}
 #voice .on,#voice.on .off{display:none}#voice.on .on{display:inline}

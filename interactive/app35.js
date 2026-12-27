@@ -363,7 +363,7 @@ let list = [], at = 0, due = '', bye = 0;       // the scenes of this visit, the
 function scene(i) {
   const [id, from, to = from] = list[i]; at = i; due = id; over = false; spent = 0; clearTimeout(bye); vid.poster = `m/v-${id}${upright(id) ? '-u3' : ''}.jpg`; vid.src = files['r' + film(id)] || `m/v-${film(id)}.mp4`; vid.muted = true; vid.load(); vid.defaultPlaybackRate = vid.playbackRate = pace(id);
   const go = vid.play(); if (go) go.catch(() => {});
-  $('#say').textContent = T.films[id]; $('#where').textContent = T.films[id] === titled(inRoom, type) ? '' : titled(inRoom, type); $('#say').classList.toggle('long', T.films[id].length > 60);
+  room.setAttribute('aria-label', titled(inRoom, type));   // no words over the picture
   path = upright(id) ? (id === 'shopssouth' ? [.44, .44] : id === 'shopseast4' ? [.56, .56] : [.5, .5]) : [from, to];  // the south one sits a little left, so the name over the door stays whole; the east one a little right, for the corner
   if (upright(id)) shape = 9 / 16; clock = 0; looked = false; placeRoom(); roomX = roomTo = spot(path[0]); pull();
 }
