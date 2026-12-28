@@ -160,7 +160,8 @@ const model = m => files[m] || (files[m] = grab(`m/u-${m}.webp`, () => {}).then(
 const PLAIN = ['shopswest', 'shopssouth', 'shopseast4'];  // every other clip has a slower twin, -p, made for the travel
 const UPRIGHT = ['shopswest', 'shopssouth', 'shopseast4'];           // made upright for phones, -u3, with the camera's own travel in it; a wide screen gets the wide clip
 const upright = c => UPRIGHT.includes(c) && (innerHeight > innerWidth || c === 'shopseast4');  // the east side has no wide clip
-const film = c => PLAIN.includes(c) ? c + (upright(c) ? '-u3' : '') : c + '-p';
+const LATEST = { lobby: 'lobby2', cups: 'cups2' }, file = c => LATEST[c] || c;
+const film = c => PLAIN.includes(c) ? c + (upright(c) ? '-u3' : '') : file(c) + '-p';
 const clip = c => { const n = film(c); return files['f' + n] || (files['f' + n] = grab(`m/v-${n}.mp4`, () => {}).then(b => (files['r' + n] = URL.createObjectURL(b)), () => {})); };
 
 /* ---------- framing: the drawing and the picture share one frame ---------- */
@@ -361,7 +362,7 @@ function drift(dt) {
 }
 let list = [], at = 0, due = '', bye = 0;       // the scenes of this visit, the one playing, the sound that starts with it
 function scene(i) {
-  const [id, from, to = from] = list[i]; at = i; due = id; over = false; spent = 0; clearTimeout(bye); vid.poster = `m/v-${id}${upright(id) ? '-u3' : ''}.jpg`; vid.src = files['r' + film(id)] || `m/v-${film(id)}.mp4`; vid.muted = true; vid.load(); vid.defaultPlaybackRate = vid.playbackRate = pace(id);
+  const [id, from, to = from] = list[i]; at = i; due = id; over = false; spent = 0; clearTimeout(bye); vid.poster = `m/v-${file(id)}${upright(id) ? '-u3' : ''}.jpg`; vid.src = files['r' + film(id)] || `m/v-${film(id)}.mp4`; vid.muted = true; vid.load(); vid.defaultPlaybackRate = vid.playbackRate = pace(id);
   const go = vid.play(); if (go) go.catch(() => {});
   room.setAttribute('aria-label', titled(inRoom, type));   // no words over the picture
   path = upright(id) ? (id === 'shopssouth' ? [.44, .44] : id === 'shopseast4' ? [.56, .56] : [.5, .5]) : [from, to];  // the south one sits a little left, so the name over the door stays whole; the east one a little right, for the corner
