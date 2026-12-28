@@ -56,6 +56,13 @@ h2{font:500 28px/1.2 var(--serif);margin:24px 0 10px}
 .chips button:hover{background:#2a3440}
 .chips svg{flex:none;width:15px;height:15px;fill:var(--line)}
 
+.list{display:grid;gap:8px}
+.list button{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px;border-radius:28px;background:#1d252e;box-shadow:inset 0 0 0 1.5px #e0a26980;font-size:17px}
+.list button:hover{background:#2a3440}
+.list b{flex:1;font-weight:500}
+.list span{color:var(--soft);font-size:15px}
+.list svg{flex:none;width:15px;height:15px;fill:var(--line)}
+
 .card{display:block;position:relative;margin-top:28px;border-radius:14px;overflow:hidden;min-height:150px;padding:20px 50% 20px 20px}
 .card img{position:absolute;right:0;top:0;height:100%;width:52%;object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 30%);mask:linear-gradient(90deg,#0000,#000 30%)}
 .card h2,.card p{position:relative}
@@ -101,6 +108,7 @@ video{display:block;width:100%;height:100%;max-height:100%;background:#000;objec
     <div id="music"><p class="kind">Lights On, music only, 1:15</p><div class="chips" id="lights"></div></div>
     <div id="minute"><p class="kind">60 seconds, narrated</p><div class="chips" id="shorts"></div></div>
   </section>
+  <section id="materials"><h2>Materials and finishes</h2><div class="list" id="finishes"></div></section>
   <a class="card" id="deck" href="presentation/?v=3"><img src="img/presentation.jpg" alt=""><h2>Presentation</h2><p>86 pages to read here, or download as PDF.</p></a>
   <a class="card" id="tour"><img src="img/interactive.jpg" alt=""><h2>Explore the building</h2><p>Turn the tower, then tap a place to step inside.</p></a>
   <footer>Review version, December 2026</footer>
@@ -125,13 +133,20 @@ const LIGHTS=[
   {id:"lights-wide",   lang:"en",name:"Landscape",file:"films/lights-on-landscape-2.mp4"},
   {id:"lights-upright",lang:"en",name:"Portrait",file:"films/lights-on-portrait-2.mp4"}
 ];
+const FINISHES=[
+  {id:"facades",   lang:"en",name:"Facades and entrances", sub:"2:46",file:"films/finishes-facades-1.mp4"},
+  {id:"apartments",lang:"en",name:"Apartments",            sub:"3:05",file:"films/finishes-apartments-1.mp4"},
+  {id:"facilities",lang:"en",name:"Residents' facilities", sub:"2:06",file:"films/finishes-facilities-1.mp4"}
+];
 const INTERACTIVE="interactive/?v=23";
 {
 const $=s=>document.querySelector(s),tri='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1l15 9-15 9z"/></svg>';
-const all=[...FILMS,...SHORTS,...LIGHTS].filter(f=>f.file);
+const all=[...FILMS,...SHORTS,...LIGHTS,...FINISHES].filter(f=>f.file);
 $("#films").insertAdjacentHTML("beforeend",FILMS.filter(f=>f.file).map(f=>`<button class="film" data-id="${f.id}"><span><b lang="${f.lang}">${f.name}</b><span>${f.sub}</span></span><i class="play">${tri}</i></button>`).join(""));
 const chips=(q,list,what)=>$(q).innerHTML=list.filter(f=>f.file).map(f=>`<button data-id="${f.id}" aria-label="${f.name}, ${what}">${tri}<span lang="${f.lang}">${f.name}</span></button>`).join("");
 chips("#shorts",SHORTS,"short film, 60 seconds");chips("#lights",LIGHTS,"music only");
+$("#finishes").innerHTML=FINISHES.filter(f=>f.file).map(f=>`<button data-id="${f.id}">${tri}<b>${f.name}</b><span>${f.sub}</span></button>`).join("");
+$("#materials").hidden=!FINISHES.some(f=>f.file);
 $("#minute").hidden=!SHORTS.some(f=>f.file);
 $("#music").hidden=!LIGHTS.some(f=>f.file);
 INTERACTIVE?$("#tour").href=INTERACTIVE:$("#tour").hidden=true;
