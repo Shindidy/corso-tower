@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Corso Tower film storyboard</title>
+<meta name="description" content="Downtown Jebel Ali, Dubai">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Corso Tower">
+<meta property="og:description" content="Downtown Jebel Ali, Dubai">
+<meta property="og:url" content="https://shindidy.github.io/corso-tower/storyboard/">
+<meta property="og:image" content="https://shindidy.github.io/corso-tower/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<script>if(location.search)history.replaceState(null,"",location.pathname+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1016">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:#0b1016;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:6px;padding:6px 14px 6px 4px;background:#0b1016}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #ffd9a0;outline-offset:2px}
+#home{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font:500 23px/1.2 "Cormorant Garamond",Georgia,serif}
+#home svg{width:20px;height:20px;fill:none;stroke:#e0a269;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#home,#num{white-space:nowrap}
+#num{margin-left:auto;color:#c3c9d0;font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:420px){#home{font-size:20px;padding:0 6px}}
+#save{display:flex;align-items:center;min-height:44px;margin-left:8px;padding:0 14px;border-radius:22px;background:#e0a269;color:#1b0f05;font-weight:500;white-space:nowrap}
+main{max-width:920px;margin:auto;display:grid;gap:8px;padding-bottom:24px}
+main img{display:block;width:100%;height:auto;aspect-ratio:1500/2123;background:#fff}
+</style>
+</head>
+<body>
+<header><a id="home" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Corso Tower</a><span id="num">1 of 12</span><a id="save" href="Corso-Tower-storyboard.pdf" download="Corso-Tower-storyboard.pdf" rel="nofollow" aria-label="Download the PDF, 10 MB">PDF, 10 MB</a></header>
+<main><img src="p/01.webp" width="1500" height="2123" alt="Page 1"><img src="p/02.webp" width="1500" height="2123" alt="Page 2"><img src="p/03.webp" width="1500" height="2123" alt="Page 3" loading="lazy"><img src="p/04.webp" width="1500" height="2123" alt="Page 4" loading="lazy"><img src="p/05.webp" width="1500" height="2123" alt="Page 5" loading="lazy"><img src="p/06.webp" width="1500" height="2123" alt="Page 6" loading="lazy"><img src="p/07.webp" width="1500" height="2123" alt="Page 7" loading="lazy"><img src="p/08.webp" width="1500" height="2123" alt="Page 8" loading="lazy"><img src="p/09.webp" width="1500" height="2123" alt="Page 9" loading="lazy"><img src="p/10.webp" width="1500" height="2123" alt="Page 10" loading="lazy"><img src="p/11.webp" width="1500" height="2123" alt="Page 11" loading="lazy"><img src="p/12.webp" width="1500" height="2123" alt="Page 12" loading="lazy"></main>
+<script>
+{
+const pages=[...document.querySelectorAll("main img")],num=document.querySelector("#num");
+let wait=0;
+const count=()=>{wait=0;const y=innerHeight/2;let n=innerHeight+scrollY>document.body.scrollHeight-40?-1:pages.findIndex(p=>p.getBoundingClientRect().bottom>y);num.textContent=`${n<0?pages.length:n+1} of ${pages.length}`};
+addEventListener("scroll",()=>{wait||=requestAnimationFrame(count)},{passive:true});
+}
+</script>
+</body>
+</html>
